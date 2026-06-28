@@ -1,0 +1,23 @@
+{
+  "name": "pi-palpatine",
+  "displayName": "Pi Palpatine",
+  "version": "0.1.0",
+  "description": "Pi-native Palpatine advisor, lookups, always-on state, and bounded workflow prompts; execution requires trusted Pi workflow runtime.",
+  "commands": [
+    "/palpatine",
+    "/palpatine:defense",
+    "/palpatine:wargame",
+    "/palpatine:adversary",
+    "/palpatine:unlimited-power",
+    "/palpatine:laws",
+    "/palpatine:war",
+    "/palpatine:seduce"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "extensions": [
+    "./extensions/palpatine.ts"
+  ],
+  "license": "SPL-1.0",
+  "piPeerDependency": "@earendil-works/pi-coding-agent >=0.74.0 <1",
+  "testedPiHost": "@earendil-works/pi-coding-agent >=0.74.0 <1"
+}

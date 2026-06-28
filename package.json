@@ -1,0 +1,30 @@
+{
+  "name": "pi-palpatine",
+  "version": "0.1.0",
+  "description": "Pi-native Palpatine commands, lookups, always-on state, and bounded workflow prompts",
+  "keywords": [
+    "pi",
+    "palpatine",
+    "plugin",
+    "strategy"
+  ],
+  "type": "commonjs",
+  "bin": {
+    "pi-palpatine": "bin/pi-palpatine.js"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/palpatine.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=0.74.0 <1"
+  },
+  "scripts": {
+    "test": "node tests/smoke.js"
+  },
+  "license": "SPL-1.0"
+}
