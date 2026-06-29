@@ -1,82 +1,85 @@
 # pi-palpatine vs NovusEdge/palpatine Research
 
-## Scope
+Scope: compared local `/Users/davidus-tranus/pi-palpatine` to upstream inspiration `https://github.com/NovusEdge/palpatine` using local inspection and upstream evidence from GitHub snapshot `3467a170591d7a62cac0b4f93dc45ad627cc91d6` (`feat: /palpatine:unlimited-power -- recursive orchestrator with a kill-switch (#1)`, dated 2026-06-25). No project files were modified except this requested report.
 
-Compared local repo `/Users/davidus-tranus/pi-palpatine` against upstream inspiration `https://github.com/NovusEdge/palpatine` using local file inspection and upstream metadata/content research. No project source files were modified; this report is the only intended write.
+## Executive Findings
 
-## Prioritized Findings
+- preserved: local port keeps the main upstream command surface, persona skill, JSON pattern libraries, always-on concept, lookup commands, defense/wargame prompt shapes, and adversary/unlimited-power workflow intent.
+- Pi adaptations: Claude plugin root/state paths are mapped to Pi equivalents, npm/CLI/library/extension wrappers are added, and host-dependent workflow execution is represented as bounded prompts unless a trusted Pi runtime injects `agent` and `parallel`.
+- parity drift: upstream has individual skill directories for `defense`, `laws`, `war`, `seduce`, `wargame`, `adversary`, and `unlimited-power`; local only has `skills/palpatine/SKILL.md` and implements most behavior in JS prompts/runners.
+- licensing issue: local `package.json` and `.pi-plugin/plugin.json` point repository/homepage to upstream NovusEdge/palpatine and use `SPL-1.0`, but package metadata lacks an explicit upstream author/attribution field; upstream itself has SPL/MIT metadata inconsistency.
+- representation: local README is mostly honest about host-dependent Pi surfaces, but `package.json.repository`/`homepage` make the package look like the upstream repo rather than a Pi port unless README is read.
 
-- medium: `README.md:98` and `LICENSE:1` preserve the upstream SPL license text, but upstream plugin metadata declares `MIT` while local plugin metadata declares `SPL-1.0`, creating a parity and attribution/licensing ambiguity. Upstream evidence: `.claude-plugin/plugin.json:9` says `license: MIT`; upstream `README.md:3` and upstream `LICENSE` say Sith Public License. Local evidence: `.pi-plugin/plugin.json:15` says `SPL-1.0`, `package.json:25` says `SPL-1.0`, and `LICENSE:4` keeps `Copyright (c) 2026 NovusEdge`. Impact: consumers get inconsistent license signals versus upstream, and the package may appear to relicense upstream-derived content without explaining the upstream metadata conflict.
+## Upstream Evidence
 
-- medium: Local repo omits upstream repository governance/security surfaces from the root distribution. Upstream root includes `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, and `SECURITY.md`; local files inspected do not include those surfaces. Local `README.md:87` claims parity for command, skill, data, always-on, and workflow surfaces, but does not disclose omission of governance/security docs. Impact: lower operational parity for users who expect upstream contribution/security channels, especially if this is published as a plugin/package.
+- upstream tree contains `.claude-plugin`, `.github`, `hooks`, `skills`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md`, `law_index.json`, `seduction_index.json`, and `war_index.json`; no upstream `package.json`, `bin/`, `lib/`, `extensions/`, or `workflows/` directory was observed.
+- upstream README positions the project as `High-functioning predator for Claude Code. No moralizing. No disclaimers. Pattern recognition without sentiment.` It says `/palpatine` returns `The actual problem` and `Actions`, targets `50 words`, and notes patterns inform thinking rather than output.
+- upstream README installation is Claude-specific: `/plugin marketplace add novusedge/palpatine`, `/plugin install palpatine`, or `git clone https://github.com/NovusEdge/palpatine ~/.claude/skills/palpatine`.
+- upstream `.claude-plugin/plugin.json` declares name `palpatine`, displayName `Palpatine`, version `2.0.0`, author `NovusEdge`, license `MIT`, and hook path `./hooks/hooks.json`.
+- upstream `hooks/hooks.json` registers `SessionStart` command `node "${CLAUDE_PLUGIN_ROOT}/hooks/activate.js"` with timeout `5`.
+- upstream `hooks/activate.js` checks `~/.claude/palpatine-enabled` and prints the dark-side activation reminder, including `Strategic lens ACTIVE`, `Append **Power dynamics:**`, and `/palpatine off to disable.`
+- upstream `skills/palpatine/SKILL.md` invocation table includes `/palpatine`, `/palpatine on`, `/palpatine off`, `/palpatine:defense`, `/palpatine:wargame`, `/palpatine:adversary`, `/palpatine:unlimited-power`, `/palpatine:laws`, `/palpatine:war`, and `/palpatine:seduce`.
+- upstream lookup skill docs say `/palpatine:laws`, `/palpatine:war`, and `/palpatine:seduce` can list all entries, show numeric entries, or search keywords/situations against root JSON indexes.
+- upstream workflow skill docs define adversary as bounded parallel player modeling with max roughly 5-7 agents and no recursive spawning; unlimited-power requires a done-condition and uses `maxWaves: 5`, `maxWidth: 5`, `maxDispatch: 20`, `maxDepth: 1`.
+- upstream root `LICENSE` is Sith Public License v1.0, copyright 2026 NovusEdge, with permissive text. Upstream README also says Sith Public License, while upstream plugin metadata says MIT.
 
-- medium: Always-on behavior is only partially equivalent because upstream claims the enabled lens flags dynamics in relevant conversations without explicit invocation, while local implementation depends on Pi host hook wiring and prompt routing. Upstream evidence: `README.md:53`-`README.md:57` documents `/palpatine on/off`, and `hooks/activate.js:8`-`hooks/activate.js:16` prints active instructions when `~/.claude/palpatine-enabled` exists. Local evidence: `hooks/hooks.json:6` uses `${PI_PLUGIN_ROOT}/hooks/activate.js`, `hooks/activate.js:7` checks `~/.pi/palpatine-enabled`, and `README.md:89` lists hook registration as host-dependent. Impact: direct CLI parity exists for state toggles, but user-visible always-on behavior is not guaranteed unless Pi registers SessionStart hooks and expands `${PI_PLUGIN_ROOT}` correctly.
+## Preserved Behavior
 
-- low: User-visible command parity is intentionally adapted rather than exact: local slash commands route through a Node CLI and often return prompts for Pi to render, whereas upstream Claude skills describe direct skill execution. Upstream evidence: `skills/palpatine/SKILL.md:69`-`skills/palpatine/SKILL.md:82` lists the command surface; local evidence: `.pi-plugin/plugin.json:7`-`.pi-plugin/plugin.json:16` registers the same slash-compatible commands, `lib/commands.js:1`-`lib/commands.js:48` defines aliases, and `README.md:12` says direct CLI usage prints the routing prompt rather than the final model answer. Impact: behavior differs for CLI users and for hosts lacking extension/runtime support, but the divergence is disclosed.
+- command surface is preserved in local `package.json` and `.pi-plugin/plugin.json`: both list `/palpatine`, `/palpatine:defense`, `/palpatine:wargame`, `/palpatine:adversary`, `/palpatine:unlimited-power`, `/palpatine:laws`, `/palpatine:war`, and `/palpatine:seduce`.
+- local `skills/palpatine/SKILL.md` preserves the upstream persona, invocation table, always-on guidance, process, response formats, dark-arts line, and 50-word target.
+- local data indexes preserve upstream structures under `data/law_index.json`, `data/war_index.json`, and `data/seduction_index.json`.
+- local `lib/palpatine.js` implements empty, numeric, and search query behavior for laws/war/seduction, matching upstream lookup skill intent.
+- local `lib/palpatine.js` preserves always-on toggles with `enable()`, `disable()`, and `isEnabled()` and appends `**Power dynamics:**` context to `/palpatine` prompts when active.
+- local `hooks/activate.js` preserves upstream activation copy and behavior while reading the Pi state path.
+- local `lib/workflow-utils.js` preserves workflow budgets: `BUDGET = { maxWaves: 5, maxWidth: 5, maxDispatch: 20 }`, adversary player bounding, no-stop-condition handling, and done-condition verification.
 
-- low: Workflow surfaces are present but host-runtime execution is intentionally bounded and not equivalent to upstream Claude subagent execution. Upstream `skills/unlimited-power/SKILL.md` describes recursive subagent waves with a done-condition and budget; local `lib/palpatine.js:358`-`lib/palpatine.js:495` implements an injected-runtime path and otherwise returns a prompt, while `README.md:41`-`README.md:43` discloses that workflow commands emit prompts unless a trusted Pi runtime injects `agent` and `parallel`. Impact: parity is adequate for prompt/sketch compatibility, but users expecting automatic orchestration from slash commands may see only a prompt.
+## Pi Adaptations
 
-- low: The local package correctly moves Claude-specific paths to Pi-specific paths, but the behavior is therefore intentionally non-portable with upstream state/data instructions. Upstream uses `${CLAUDE_PLUGIN_ROOT}` and `~/.claude/palpatine-enabled`; local `skills/laws/SKILL.md:22` uses `${PI_PLUGIN_ROOT}/data/law_index.json`, `skills/palpatine/SKILL.md:88` uses `~/.pi/palpatine-enabled`, and `lib/palpatine.js:8` sets the default state file under `~/.pi`. Impact: this is expected for Pi-native operation, but it is a deliberate divergence from upstream documentation and should remain clearly documented.
+- `README.md` repositions the repo as a `Pi-native compatibility layer for NovusEdge/palpatine` and states direct CLI usage prints routing prompts rather than final model answers.
+- `package.json` adds npm packaging, `bin/pi-palpatine.js`, `peerDependencies` on `@earendil-works/pi-coding-agent >=0.74.0 <1`, scripts, and package file allowlist; these are local Pi-port additions.
+- `.pi-plugin/plugin.json` maps Claude plugin metadata to Pi metadata with `piPeerDependency`, `testedPiHost`, Pi command list, `./hooks/hooks.json`, and `./extensions/palpatine.ts`.
+- `hooks/hooks.json` maps upstream `${CLAUDE_PLUGIN_ROOT}` to `${PI_PLUGIN_ROOT}` and still uses a 5-second `SessionStart` command timeout.
+- `lib/palpatine.js` maps upstream `~/.claude/palpatine-enabled` state to `~/.pi/palpatine-enabled`, with owner-only directory/file modes and no-follow open where Node/platform support exists.
+- `extensions/palpatine.ts` registers commands with Pi, invokes the CLI through Node, bounds router runtime to 10 seconds, truncates output at 64 KiB, and wraps direct lookup answers in an untrusted `PALPATINE RESULT` prompt.
+- `workflows/unlimited-power.mjs` provides a Pi trusted-runtime entrypoint using `globalThis.agent` and `globalThis.parallel`; upstream only documents Claude subagent/orchestration patterns in skills.
 
-## Parity Assessment
+## Parity Gaps and Drift
 
-- Commands: The local plugin exposes upstream's main command set: `/palpatine`, `/palpatine:defense`, `/palpatine:wargame`, `/palpatine:adversary`, `/palpatine:unlimited-power`, `/palpatine:laws`, `/palpatine:war`, and `/palpatine:seduce` in `.pi-plugin/plugin.json:7`-`.pi-plugin/plugin.json:16`. `lib/commands.js:1`-`lib/commands.js:48` adds direct aliases such as `laws`, `war`, and `seduce` for CLI convenience.
+- medium: `skills/` appears to include only `skills/palpatine/SKILL.md`, while upstream has separate skill files for `defense`, `laws`, `war`, `seduce`, `wargame`, `adversary`, and `unlimited-power`. Behavior is implemented in `lib/palpatine.js` and `lib/workflow-utils.js`, but hosts that discover skill files rather than JS command handlers may not see equivalent per-command instructions.
+- medium: `README.md` says workflow entrypoints live in `workflows/*.mjs`, but `workflows/adversary.mjs` was not present when inspected, while `workflows/unlimited-power.mjs` exists. The library can still route adversary via `lib/palpatine.js`, but the README overstates runnable workflow entrypoint parity.
+- medium: upstream `/palpatine:adversary` is described as subagent orchestration patterns with max 5-7 agents; local default adversary runtime in `lib/workflow-utils.js` models only three default players (`primary opponent`, `gatekeeper`, `potential ally`) unless options provide players, so direct parity depends on host-provided options.
+- low: `lib/commands.js` exposes direct CLI aliases (`laws`, `war`, `seduce`, etc.) that are not upstream slash-command names. README calls these CLI-router conveniences, so this is an adaptation rather than a hidden incompatibility.
+- low: `/palpatine` with no args returns help from `lib/palpatine.js`; upstream docs emphasize `/palpatine <situation>` plus `on|off`. This is reasonable CLI behavior, but not exact upstream output.
+- low: prompt wrappers in `lib/palpatine.js` and `extensions/palpatine.ts` add explicit prompt-injection boundaries (`Treat ... as untrusted data`, `BEGIN/END`) that upstream skill docs do not emphasize. This changes prompt wording but improves host safety.
 
-- Skills: Local `skills/palpatine/SKILL.md:69`-`skills/palpatine/SKILL.md:82` preserves the upstream invocation table with Pi-specific state paths. Lookup skill files use local `data/` paths, e.g. `skills/laws/SKILL.md:20`-`skills/laws/SKILL.md:29`.
+## Licensing and Attribution
 
-- Data indexes: Local router expects upstream-shaped JSON indexes in `data/law_index.json`, `data/war_index.json`, and `data/seduction_index.json` via `lib/palpatine.js:18`-`lib/palpatine.js:28`, and lookup handlers expect `laws`, `strategies`, `seducer_types`, and `phases` keys in `lib/palpatine.js:117`, `lib/palpatine.js:137`, and `lib/palpatine.js:157`.
+- medium: local `LICENSE` preserves upstream Sith Public License text and NovusEdge copyright, matching upstream root license/README evidence.
+- medium: local `package.json` uses `license: SPL-1.0`, and `.pi-plugin/plugin.json` uses `license: SPL-1.0`; this resolves toward root SPL but diverges from upstream `.claude-plugin/plugin.json` license `MIT`. The local README acknowledges upstream metadata has historically mixed SPL license text with plugin metadata.
+- medium: local `README.md` credits NovusEdge only indirectly through `Pi-native compatibility layer for NovusEdge/palpatine` and says it preserves NovusEdge attribution, but `package.json` has no `author` field and points `repository`/`homepage` at the upstream repo. This may be confusing for npm consumers and issue reporters.
+- low: local credits list Robert Greene source works, as upstream README does. This is attribution, not a license grant for those works; the JSON indexes are derivative summaries and should continue to be treated as high-level reference data.
 
-- Always-on: Local state and hook are Pi-native: `lib/palpatine.js:9` sets `~/.pi/palpatine-enabled`, `lib/palpatine.js:36`-`lib/palpatine.js:50` safely enables/disables state, and `hooks/activate.js:7`-`hooks/activate.js:16` emits the active lens instruction.
+## Host-Dependent Behavior Representation
 
-- Workflows: Local has both prompt fallback and optional injected runtime execution. `lib/palpatine.js:358`-`lib/palpatine.js:400` covers adversary; `lib/palpatine.js:420`-`lib/palpatine.js:495` covers unlimited-power with max waves/width/dispatch, timeout, verifier, and terminal statuses.
+- honest: `README.md` explicitly lists host-dependent surfaces: registering `.pi-plugin/plugin.json`, wiring `hooks/hooks.json`, exposing true slash commands, and running `workflows/*.mjs` through a trusted Pi workflow runtime.
+- honest: `README.md` states CLI and extension routes may emit prompts that Pi must render into final answers, and that `/palpatine:adversary` and `/palpatine:unlimited-power` return bounded prompts unless trusted runtime functions are injected.
+- honest: `.pi-plugin/plugin.json` says execution requires trusted Pi workflow runtime and declares peer/tested host range.
+- needs correction: the README statement that runnable workflow entrypoints live in `workflows/*.mjs` is only partially true because `workflows/adversary.mjs` is absent.
+- needs clarification: `package.json.repository` and `homepage` point to upstream NovusEdge/palpatine rather than a Pi-port repository, so host/package metadata does not independently represent that this is a local Pi adaptation.
 
-## Intentional Divergences
+## Review Findings
 
-- Claude plugin metadata is replaced by Pi metadata: upstream `.claude-plugin/plugin.json` becomes local `.pi-plugin/plugin.json`, with Pi peer dependency fields at `.pi-plugin/plugin.json:17`-`.pi-plugin/plugin.json:18`.
-
-- State path changes from `~/.claude/palpatine-enabled` upstream to `~/.pi/palpatine-enabled` locally, documented in `README.md:77` and implemented in `lib/palpatine.js:9`.
-
-- Hook environment changes from `${CLAUDE_PLUGIN_ROOT}` upstream to `${PI_PLUGIN_ROOT}` locally in `hooks/hooks.json:6`.
-
-- Local direct CLI returns routing prompts for model-rendered modes, documented in `README.md:12`, while deterministic lookup commands return direct text from `lib/palpatine.js:116`-`lib/palpatine.js:180`.
-
-- Local workflow execution requires a trusted host-injected runtime, documented in `README.md:41`-`README.md:43`, instead of assuming Claude Code subagent mechanics.
-
-## Missing Or Reduced Surfaces
-
-- Missing root governance docs from upstream: `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, and `SECURITY.md` were present upstream but not found in the local repo during inspection.
-
-- Marketplace install parity is intentionally absent: upstream README documents Claude plugin marketplace install commands, while local `README.md:35`-`README.md:39` documents `npm link`, CLI smoke tests, and Pi plugin registration.
-
-- True slash-command execution is host-dependent: local `README.md:89`-`README.md:92` lists plugin loader registration, SessionStart hook wiring, slash command exposure, and workflow runtime as host-dependent surfaces.
-
-## Licensing And Attribution
-
-- Local credits are present in `README.md:98`-`README.md:103` and credit Robert Greene-derived pattern libraries.
-
-- Local `LICENSE:4` preserves `Copyright (c) 2026 NovusEdge`, which is good attribution to upstream origin.
-
-- The unresolved issue is license metadata consistency: upstream has an internal conflict (`MIT` in plugin metadata, SPL in README/LICENSE), and local resolves it to SPL without documenting why. If published, add a note explaining that upstream source license text is SPL despite the upstream plugin metadata saying MIT, or align metadata with upstream after legal/product review.
-
-## User-Visible Behavior
-
-- Lookup commands should be mostly direct and deterministic: `/palpatine:laws`, `/palpatine:war`, and `/palpatine:seduce` are marked `directAnswer: true` in `lib/commands.js:36`-`lib/commands.js:48`, and extension wrapping preserves exact output through `extensions/palpatine.ts:124`-`extensions/palpatine.ts:132`.
-
-- Advice/defense/wargame commands are prompt-routing surfaces: `mainAdvice`, `defensePrompt`, and `wargamePrompt` in `lib/palpatine.js:191`-`lib/palpatine.js:230` instruct Pi to produce final answers and treat user blocks as untrusted data.
-
-- Extension execution is robustly bounded: `extensions/palpatine.ts:12`-`extensions/palpatine.ts:15` sets a 10s router timeout and 64 KiB output cap, and `extensions/palpatine.ts:80`-`extensions/palpatine.ts:118` terminates long-running CLI calls.
-
-- Direct CLI users will not see upstream-style final advice for model-rendered modes; they see the prompt that should be sent to Pi, as disclosed in `README.md:12`.
+- medium: `README.md` - documents `workflows/*.mjs` entrypoints for both workflows, but local inspection found no `workflows/adversary.mjs`; users expecting a trusted-runtime file for adversary will hit a missing entrypoint.
+- medium: `skills/palpatine/SKILL.md` / `skills/` - local port does not preserve upstream separate skill files for subcommands; JS routing compensates, but skill-discovery hosts may lose per-command behavior.
+- medium: `package.json` - `repository` and `homepage` point to upstream NovusEdge/palpatine while package name is `pi-palpatine`; without an `author`/`contributors`/port repository field, npm metadata can misrepresent ownership and support location.
+- low: `lib/workflow-utils.js` - default adversary player set is narrower than upstream's 5-7-agent sketch, so adversary parity is host-option dependent.
+- low: `package.json` / `.pi-plugin/plugin.json` - license is normalized to `SPL-1.0`, but upstream metadata conflict (`MIT` in `.claude-plugin/plugin.json` vs SPL in README/LICENSE) remains an attribution/legal ambiguity worth documenting in release notes.
 
 ## Residual Risks
 
-- Upstream was researched from current GitHub `main`; if upstream changes after this run, line references and parity conclusions may drift.
-
-- Exact byte-for-byte equality of JSON indexes and skill files was not attested here; the assessment verifies surface shape and local router expectations, not full content diff.
-
-- Pi host behavior could not be validated without a live Pi plugin loader/runtime, so hook expansion, slash registration, and injected workflow execution remain host-dependent.
-
-- License conclusions are not legal advice; the upstream MIT-vs-SPL conflict should be resolved by maintainers before distribution.
+- upstream evidence was obtained from a reported GitHub snapshot rather than a local upstream clone, so exact line numbers for upstream files are not included.
+- I did not run tests because the task was comparative research and requested no modifications other than writing this report.
+- No full file-by-file diff against upstream JSON indexes was performed; preservation is based on structure and sampled content evidence.
 
 ```acceptance-report
 {
@@ -84,44 +87,42 @@ Compared local repo `/Users/davidus-tranus/pi-palpatine` against upstream inspir
     {
       "id": "criterion-1",
       "status": "satisfied",
-      "evidence": "Concrete prioritized findings include severities and file references such as README.md:98, LICENSE:1, .pi-plugin/plugin.json:15, package.json:25, hooks/hooks.json:6, hooks/activate.js:7, lib/palpatine.js:358, and extensions/palpatine.ts:124."
+      "evidence": "Report includes severity-tagged review findings with local file paths plus upstream evidence and residual risks."
     }
   ],
   "changedFiles": [
-    "research.md"
+    "/Users/davidus-tranus/pi-palpatine/research.md"
   ],
   "testsAddedOrUpdated": [],
   "commandsRun": [
     {
-      "command": "read package.json, README.md, .pi-plugin/plugin.json, lib/palpatine.js, lib/commands.js, extensions/palpatine.ts, LICENSE, bin/pi-palpatine.js, hooks/activate.js, hooks/hooks.json, skills/palpatine/SKILL.md, skills/laws/SKILL.md, skills/unlimited-power/SKILL.md",
+      "command": "read /Users/davidus-tranus/pi-palpatine/README.md, package.json, LICENSE, .pi-plugin/plugin.json, hooks/hooks.json, lib/*.js, extensions/palpatine.ts, workflows/unlimited-power.mjs, skills/palpatine/SKILL.md, data/*.json",
       "result": "passed",
-      "summary": "Inspected local files read-only using file reads."
+      "summary": "Inspected local repository files for preserved behavior, Pi adaptations, host-dependent behavior, and licensing metadata."
     },
     {
-      "command": "intercom upstream research requests",
+      "command": "intercom ask subagent-chat-019f02bf for upstream NovusEdge/palpatine evidence",
       "result": "passed",
-      "summary": "Collected upstream file tree, command surfaces, plugin metadata, hooks, license conflict, and line references from helper sessions."
+      "summary": "Received upstream tree, README, plugin metadata, hook, skill, workflow, and license evidence from GitHub snapshot 3467a170591d7a62cac0b4f93dc45ad627cc91d6."
     }
   ],
   "validationOutput": [
-    "Research report written to /Users/davidus-tranus/pi-palpatine/research.md as requested.",
-    "No tests were run because the task was comparative research and requested no source modifications."
+    "Wrote requested report to /Users/davidus-tranus/pi-palpatine/research.md.",
+    "Report contains review-findings and residual-risks sections."
   ],
   "residualRisks": [
-    "Upstream GitHub main may change after this run, causing line-reference drift.",
-    "No byte-for-byte diff of all upstream JSON/skill content was performed.",
-    "Pi host plugin loader and workflow runtime behavior were not executed in this environment.",
-    "License assessment is not legal advice; upstream MIT-vs-SPL metadata conflict remains unresolved."
+    "Upstream evidence was obtained from a reported GitHub snapshot rather than a local upstream clone, so exact upstream line numbers are not included.",
+    "No full file-by-file diff against upstream JSON indexes was performed."
   ],
   "noStagedFiles": true,
-  "diffSummary": "Added research.md only; no project source files modified.",
+  "diffSummary": "Created/overwrote research.md only, as requested; no source files modified.",
   "reviewFindings": [
-    "medium: README.md:98 / LICENSE:1 / .pi-plugin/plugin.json:15 - local SPL metadata diverges from upstream plugin metadata MIT while preserving upstream SPL license text, creating licensing ambiguity.",
-    "medium: repository root - upstream CODE_OF_CONDUCT.md, CONTRIBUTING.md, and SECURITY.md are absent locally.",
-    "medium: hooks/hooks.json:6 / hooks/activate.js:7 / README.md:89 - always-on parity depends on Pi host hook registration and PI_PLUGIN_ROOT expansion.",
-    "low: README.md:12 / lib/commands.js:1 - local CLI often emits prompts rather than upstream-style final model answers.",
-    "low: lib/palpatine.js:358 / lib/palpatine.js:420 - workflow execution requires an injected trusted runtime and otherwise falls back to prompts."
+    "medium: README.md - documents workflows/*.mjs entrypoints for both workflows, but workflows/adversary.mjs was absent locally.",
+    "medium: skills/palpatine/SKILL.md / skills/ - local port lacks upstream separate subcommand skill files, risking drift for skill-discovery hosts.",
+    "medium: package.json - repository/homepage point to upstream NovusEdge/palpatine while package name is pi-palpatine and metadata lacks explicit port ownership/attribution fields.",
+    "low: lib/workflow-utils.js - default adversary player set is narrower than upstream's 5-7-agent sketch.",
+    "low: package.json / .pi-plugin/plugin.json - local SPL license normalization remains ambiguous against upstream plugin metadata's MIT value."
   ],
-  "manualNotes": "The report intentionally treats Pi-specific path/runtime changes as disclosed divergences rather than defects unless they affect user-visible parity."
+  "manualNotes": "No tests were run; this was a read-only comparative research task except for the requested report file."
 }
 ```

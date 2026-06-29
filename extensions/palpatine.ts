@@ -50,14 +50,30 @@ type RunCliDeps = {
 };
 
 function splitArgs(args: string): string[] {
-  return args.trim() ? [args.trim()] : [];
+  return args ? [args] : [];
 }
 
-function appendBoundedOutput(current: string, chunk: Buffer | string): string {
-  const next = current + chunk.toString();
+function truncateUtf8(value: string, maxBytes: number): string {
+  let bytes = 0;
+  let output = '';
+  for (const char of value) {
+    const size = Buffer.byteLength(char, 'utf8');
+    if (bytes + size > maxBytes) break;
+    bytes += size;
+    output += char;
+  }
+  return output;
+}
+
+export function appendBoundedOutput(current: string, chunk: Buffer | string): string {
+  const markerBytes = Buffer.byteLength(OUTPUT_TRUNCATED_MARKER, 'utf8');
+  const currentBody = current.endsWith(OUTPUT_TRUNCATED_MARKER)
+    ? current.slice(0, -OUTPUT_TRUNCATED_MARKER.length)
+    : current;
+  const next = currentBody + chunk.toString();
   if (Buffer.byteLength(next, 'utf8') <= MAX_ROUTER_OUTPUT_BYTES) return next;
-  const room = Math.max(0, MAX_ROUTER_OUTPUT_BYTES - Buffer.byteLength(OUTPUT_TRUNCATED_MARKER, 'utf8'));
-  return Buffer.from(next, 'utf8').subarray(0, room).toString('utf8') + OUTPUT_TRUNCATED_MARKER;
+  const room = Math.max(0, MAX_ROUTER_OUTPUT_BYTES - markerBytes);
+  return truncateUtf8(next, room) + OUTPUT_TRUNCATED_MARKER;
 }
 
 export function runCli(command: string, args: string, deps: RunCliDeps = {}): Promise<string> {
@@ -74,8 +90,10 @@ export function runCli(command: string, args: string, deps: RunCliDeps = {}): Pr
     let stdout = '';
     let stderr = '';
     let settled = false;
+    let timedOut = false;
     let timer: TimerHandle;
     let forceKillTimer: TimerHandle | undefined;
+    let timeoutError: Error | undefined = undefined;
 
     function finish(fn: (value: any) => void, value: any) {
       if (settled) return;
@@ -86,22 +104,24 @@ export function runCli(command: string, args: string, deps: RunCliDeps = {}): Pr
     }
 
     timer = setTimeoutImpl(() => {
+      timedOut = true;
+      timeoutError = new Error(`pi-palpatine timed out after ${ROUTER_TIMEOUT_MS}ms`);
       child.kill('SIGTERM');
       forceKillTimer = setTimeoutImpl(() => {
         if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
       }, 1_000);
-      if (settled) return;
-      settled = true;
-      clearTimeoutImpl(timer);
-      reject(new Error(`pi-palpatine timed out after ${ROUTER_TIMEOUT_MS}ms`));
     }, ROUTER_TIMEOUT_MS);
 
     child.stdout.setEncoding('utf8');
     child.stderr.setEncoding('utf8');
     child.stdout.on('data', chunk => { stdout = appendBoundedOutput(stdout, chunk); });
     child.stderr.on('data', chunk => { stderr = appendBoundedOutput(stderr, chunk); });
-    child.on('error', error => finish(reject, error));
+    child.on('error', error => finish(reject, timedOut && timeoutError ? timeoutError : error));
     child.on('close', code => {
+      if (timedOut && timeoutError) {
+        finish(reject, timeoutError);
+        return;
+      }
       const text = (stdout || stderr || '').trim();
       if (code !== 0) {
         finish(reject, new Error(text || `pi-palpatine failed with exit code ${code}`));
@@ -112,8 +132,15 @@ export function runCli(command: string, args: string, deps: RunCliDeps = {}): Pr
   });
 }
 
+function escapePromptBlock(value: string): string {
+  return value
+    .split('\n')
+    .map(line => /^(BEGIN|END)\s+/i.test(line) ? `> ${line}` : line)
+    .join('\n');
+}
+
 export function buildPiPrompt(command: string, text: string): string {
-  const payload = text || '(no output)';
+  const payload = escapePromptBlock(text || '(no output)');
   const normalized = command.replace(/^\//, '');
   const directAnswer = COMMANDS.some(item => item.name === normalized && item.directAnswer);
   if (!directAnswer) return payload;

@@ -8,7 +8,7 @@ Found a security hole? Impressive. Most impressive.
 
 ### How to Report
 
-Email the maintainer or use GitHub's private vulnerability reporting.
+Use GitHub's private vulnerability reporting for the repository. If private reporting is unavailable, contact the maintainer through the repository owner profile. Do not open a public issue or include exploit details in public issues.
 
 Include:
 - Description of the vulnerability

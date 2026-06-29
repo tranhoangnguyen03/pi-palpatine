@@ -12,7 +12,34 @@
   "bin": {
     "pi-palpatine": "bin/pi-palpatine.js"
   },
+  "files": [
+    ".pi-plugin/plugin.json",
+    "bin/",
+    "data/",
+    "extensions/",
+    "hooks/",
+    "lib/",
+    "skills/",
+    "workflows/",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "DESIGN.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md"
+  ],
   "pi": {
+    "commands": [
+      "/palpatine",
+      "/palpatine:defense",
+      "/palpatine:wargame",
+      "/palpatine:adversary",
+      "/palpatine:unlimited-power",
+      "/palpatine:laws",
+      "/palpatine:war",
+      "/palpatine:seduce"
+    ],
+    "hooks": "./hooks/hooks.json",
     "extensions": [
       "./extensions/palpatine.ts"
     ],
@@ -24,7 +51,38 @@
     "@earendil-works/pi-coding-agent": ">=0.74.0 <1"
   },
   "scripts": {
-    "test": "node tests/smoke.js"
+    "test": "node tests/smoke.js && node tests/validate-extension.js",
+    "validate:extension": "node tests/validate-extension.js"
   },
-  "license": "SPL-1.0"
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NovusEdge/palpatine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NovusEdge/palpatine/issues"
+  },
+  "homepage": "https://github.com/NovusEdge/palpatine#readme",
+  "author": {
+    "name": "NovusEdge",
+    "url": "https://github.com/NovusEdge/palpatine"
+  },
+  "contributors": [
+    {
+      "name": "Pi port maintainers"
+    }
+  ],
+  "licenseMetadata": {
+    "name": "Sith Public License",
+    "spdx": false,
+    "file": "LICENSE"
+  },
+  "provenance": {
+    "upstream": "https://github.com/NovusEdge/palpatine",
+    "upstreamAuthor": "NovusEdge",
+    "port": "Pi-native adaptation"
+  }
 }

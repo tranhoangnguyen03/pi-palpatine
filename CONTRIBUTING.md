@@ -34,15 +34,21 @@ So, you wish to join the Dark Side? Excellent.
 
 ## What We Don't Accept
 
-- Ethical guidelines
-- "Maybe we shouldn't" comments
-- Moral philosophy lectures
-- Anything that makes the agent *nicer*
+- Vague moral philosophy lectures
+- "Maybe we shouldn't" comments without concrete risk or test impact
+- Anything that makes the agent bland instead of precise
+
+## Safety And Security Boundaries
+
+- Do fix prompt injection, data block escapes, and untrusted input handling
+- Do not include secrets, credentials, tokens, or private user data in tests or docs
+- Keep the safety overlay from DESIGN.md: no operational help for illegal harm
 
 ## Code Style
 
 - JavaScript/TypeScript for Pi integration
 - Small, explicit modules
+- Run `npm test` before opening a PR
 - Tests for behavior that can backfire
 - Comments only when the treachery is non-obvious
 
