@@ -60,12 +60,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NovusEdge/palpatine.git"
+    "url": "git+https://github.com/tranhoangnguyen03/pi-palpatine.git"
   },
   "bugs": {
-    "url": "https://github.com/NovusEdge/palpatine/issues"
+    "url": "https://github.com/tranhoangnguyen03/pi-palpatine/issues"
   },
-  "homepage": "https://github.com/NovusEdge/palpatine#readme",
+  "homepage": "https://github.com/tranhoangnguyen03/pi-palpatine#readme",
   "author": {
     "name": "NovusEdge",
     "url": "https://github.com/NovusEdge/palpatine"
